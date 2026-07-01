@@ -1,0 +1,56 @@
+<div class="product-form-page">
+  <mat-card class="product-form-card">
+    <mat-card-title>
+      {{ isEditMode ? 'Editar producto' : 'Crear producto' }}
+    </mat-card-title>
+
+    <mat-card-content>
+      <div class="loading-state" *ngIf="isLoading || isUploading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>{{ isLoading ? 'Cargando producto...' : 'Subiendo imagen...' }}</p>
+      </div>
+
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Código del producto</mat-label>
+            <input matInput formControlName="codigoProducto" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Descripción</mat-label>
+            <input matInput formControlName="descripcion" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Precio</mat-label>
+            <input matInput type="number" formControlName="precio" min="0.01" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Existencias</mat-label>
+            <input matInput type="number" formControlName="existencias" min="0" />
+          </mat-form-field>
+        </div>
+
+        <div class="image-section">
+          <label class="file-label" for="imageInput">Seleccionar imagen</label>
+          <input id="imageInput" type="file" accept="image/*" (change)="onFileSelected($event)" />
+
+          <div class="preview" *ngIf="previewUrl">
+            <img [src]="previewUrl" alt="Vista previa" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button mat-stroked-button type="button" color="accent" (click)="goHome()">
+            Cancelar
+          </button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="productForm.invalid || isSubmitting || isUploading">
+            {{ isSubmitting ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Guardar') }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

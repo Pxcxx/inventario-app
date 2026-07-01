@@ -1,0 +1,34 @@
+.product-list-page {
+  padding: 24px;
+}
+
+.product-list-card {
+  padding: 8px;
+}
+
+.header-actions {
+  margin-left: auto;
+}
+
+.search-field {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 12px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.product-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
